@@ -1,0 +1,69 @@
+// Prisma 스키마 - Vercel Postgres (Neon 기반 PostgreSQL)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// 히어로 영상 관리
+model HeroVideo {
+  id        Int      @id @default(autoincrement())
+  url       String
+  filename  String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 예약관리
+model Appointment {
+  id              Int      @id @default(autoincrement())
+  clientName      String
+  phone           String
+  genre           String?
+  bodyPart        String?
+  memo            String?
+  status          String   @default("pending")
+  appointmentDate DateTime
+  createdAt       DateTime @default(now())
+}
+
+// 이벤트
+model Event {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String?
+  imageUrl    String?
+  isActive    Boolean   @default(true)
+  startDate   DateTime
+  endDate     DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+// 갤러리
+model GalleryItem {
+  id          Int      @id @default(autoincrement())
+  title       String
+  imageUrl    String
+  genre       String
+  bodyPart    String?
+  description String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+// 리뷰
+model Review {
+  id         Int      @id @default(autoincrement())
+  authorName String
+  genre      String?
+  content    String
+  rating     Int      @default(5)
+  isApproved Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
